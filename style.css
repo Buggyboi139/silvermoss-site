@@ -1,0 +1,115 @@
+/* Silvermoss's site, in the game's own things: china, gilt, moss, and roses (src/style.css). No scripts, and nothing from
+   anywhere else. The pages are tools/site-src, built by tools/build-site.py. */
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/cormorant-600.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: italic; font-display: swap; src: url(fonts/cormorant-600-italic.woff2) format('woff2'); }
+:root {
+  --china: #fbf6e9; --china-lo: #efe5cb; --bark: #3a2a1c; --bark-lo: #6b5844; --moss: #44702f; --moss-lo: #31551f; --gilt: #c89b3c; --petal: #f7bcc8; --deep: #1f3018;
+  --serif: 'Cormorant Garamond', Georgia, serif; --edge: max(20px, env(safe-area-inset-left, 0px));
+  /* The rim of a saucer: scallops with a gilt line along them. */
+  --rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 18V17A18 15 0 0 1 36 17V18z' fill='%23fbf6e9'/%3E%3Cpath d='M0 17A18 15 0 0 1 36 17' fill='none' stroke='%23c89b3c' stroke-width='1.6'/%3E%3Ccircle cx='18' cy='10' r='1.5' fill='%23c89b3c'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--china); color: var(--bark); font: 400 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { font: 600 italic 1em/1.08 var(--serif); margin: 0; text-wrap: balance; }
+a { color: var(--moss-lo); text-underline-offset: 0.16em; }
+a:hover { color: var(--moss); }
+:focus-visible { outline: 3px solid var(--gilt); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--china); padding: 10px 16px; border-radius: 10px; }
+
+.bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--edge); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 italic 25px/1 var(--serif); color: var(--bark); text-decoration: none; }
+.brand img { border-radius: 9px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+nav a { padding: 9px 11px; color: var(--bark); text-decoration: none; border-radius: 10px; }
+nav a:hover { background: rgb(200 155 60 / 0.18); color: var(--bark); }
+nav a[aria-current] { box-shadow: inset 0 -2px var(--gilt); border-radius: 10px 10px 4px 4px; }
+.page-index .bar { background: linear-gradient(to bottom, rgb(16 27 10 / 0.72), rgb(16 27 10 / 0)); padding-bottom: 38px; }
+.page-index .bar :is(.brand, nav a) { color: #fff9ea; text-shadow: 0 1px 8px rgb(12 20 6 / 0.7); }
+
+/* The opening: her teacup at golden dusk, the words in the shade at its left (at its foot on a phone). The moving
+   picture lies over the still one, which is its first frame; without it (less motion asked for, power saved) the still shows. */
+.hero-art { display: grid; }
+.hero-art > * { grid-area: 1 / 1; min-width: 0; }
+.hero-art video::-webkit-media-controls-start-playback-button { display: none; -webkit-appearance: none; }
+.hero { position: relative; isolation: isolate; overflow: hidden; color: #fff9ea; background: #4f5a28; }
+.hero-art :is(img, video) { display: block; width: 100%; height: min(92vh, 58vw); min-height: 560px; object-fit: cover; object-position: 60% 50%; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, rgb(16 27 10 / 0.9) 0%, rgb(16 27 10 / 0.74) 26%, rgb(16 27 10 / 0) 56%); }
+.hero::after, .places::before, .pace::before { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 18px; z-index: 2; background: var(--rim) center bottom / 36px 18px repeat-x; }
+.hero-words { position: absolute; z-index: 2; left: max(var(--edge), calc(50vw - 600px)); top: 50%; transform: translateY(-46%); width: min(400px, 36vw); text-shadow: 0 1px 12px rgb(12 20 6 / 0.7); }
+.hero h1 { font-size: clamp(64px, 8.4vw, 124px); letter-spacing: -0.01em; margin-left: -0.04em; }
+.tag { font: 600 italic clamp(25px, 2.5vw, 34px)/1.2 var(--serif); margin: 4px 0 16px; color: #fbe6ae; }
+.hero-words p:not(.tag, .soon) { margin: 0 0 22px; font-size: 18px; }
+.soon { display: inline-block; margin: 0; padding: 9px 16px; border: 1.5px solid var(--gilt); border-radius: 999px; font-size: 15px; background: rgb(16 27 10 / 0.5); }
+.btn { display: inline-block; margin: 0 10px 10px 0; padding: 12px 22px; border-radius: 999px; background: var(--moss); border: 1.5px solid var(--gilt); color: #fff9ea; font-weight: 600; text-decoration: none; text-shadow: none; }
+.btn:hover { background: var(--moss-lo); color: #fff9ea; }
+
+/* The rows: a picture in a china frame, the phone leaning on its corner, and a few words. */
+.row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) var(--edge) 0; }
+.row.flip .art { order: 2; }
+.row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.words h2, .places h2 { font-size: clamp(38px, 4.4vw, 56px); margin-bottom: 16px; }
+.words p { margin: 0 0 14px; max-width: 34em; }
+.pic { width: 100%; border: 9px solid #fffdf6; border-radius: 26px; outline: 1.5px solid var(--gilt); outline-offset: -5px; box-shadow: 0 1px 2px rgb(58 42 28 / 0.2), 0 18px 40px -18px rgb(58 42 28 / 0.5); }
+.phone { width: min(270px, 62vw); flex: none; padding: 7px; border-radius: 40px; background: #20170f; box-shadow: 0 0 0 1.5px var(--gilt), 0 20px 44px -16px rgb(30 20 10 / 0.7); }
+.phone img { border-radius: 33px; }
+.art { position: relative; }
+.art .pic + .phone { position: absolute; right: -14px; bottom: -34px; width: 27%; border-radius: 26px; padding: 5px; }
+.art .pic + .phone img { border-radius: 21px; }
+#wings { padding-bottom: 34px; }
+.pair { display: flex; align-items: flex-start; justify-content: center; gap: clamp(14px, 2.4vw, 30px); }
+.pair .phone { width: min(270px, 44%); }
+.pair .phone + .phone { margin-top: 44px; }
+
+/* The way north: three places on the forest's own dark green. */
+.places { position: relative; margin-top: clamp(72px, 9vw, 120px); padding: clamp(64px, 8vw, 104px) var(--edge) clamp(72px, 9vw, 112px); background: var(--deep); color: #f3ecd6; text-align: center; }
+.places::before, .places::after { content: ''; position: absolute; left: 0; right: 0; height: 18px; background: var(--rim) center bottom / 36px 18px repeat-x; }
+.places::before { bottom: auto; top: -1px; transform: scaleY(-1); }
+.places::after { bottom: -1px; }
+.lead { font-size: 20px; line-height: 1.5; }
+.places .lead { max-width: 32em; margin: 0 auto clamp(32px, 4vw, 52px); }
+.trail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 34px); max-width: 1200px; margin: 0 auto; text-align: left; }
+.trail figure { margin: 0; }
+.trail .pic { border-width: 7px; box-shadow: none; }
+figcaption { padding: 14px 6px 0; }
+figcaption b { display: block; font: 600 italic 27px/1.2 var(--serif); color: #fbe6ae; }
+
+.pace { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(36px, 8vw, 110px); max-width: 1000px; margin: 0 auto; padding: clamp(64px, 8vw, 104px) var(--edge); }
+.pace::before { display: none; }
+
+/* Support and the legal pages: one column on china. */
+.page { max-width: 720px; margin: 0 auto; padding: 116px var(--edge) 72px; }
+.page h1 { font-size: clamp(44px, 7vw, 64px); margin-bottom: 14px; }
+.page h2 { font-size: 30px; margin: 38px 0 8px; }
+.page p, .page ul { margin: 0 0 12px; }
+.page li { margin-bottom: 6px; }
+.page .lead { margin-bottom: 20px; }
+.small { color: var(--bark-lo); font-size: 15px; }
+/* (A fact the owner still has to give: build-site.py lists them, and --final won't build with one left.) */
+.owner { background: #ffe08a; color: #3a2a1c; padding: 1px 6px; border-radius: 5px; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 22px var(--edge) calc(22px + env(safe-area-inset-bottom, 0px)); background: var(--china-lo); border-top: 1.5px solid var(--gilt); }
+
+@media (max-width: 860px) {
+  .row, .row.flip { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .row.flip .art { order: 0; }
+  .row .art:has(.pic + .phone) { margin-bottom: 34px; }
+  .art .pic + .phone { right: -4px; width: 30%; }
+  .trail { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .pace { flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .hero { background: #141f0c; padding-bottom: 44px; }
+  .hero-art { -webkit-mask: linear-gradient(#000 66%, transparent 97%); mask: linear-gradient(#000 66%, transparent 97%); }
+  .hero-art :is(img, video) { height: auto; min-height: 0; aspect-ratio: 2 / 3; object-position: 50% 50%; }
+  .hero::before { display: none; }
+  .hero-words { position: relative; left: 0; width: auto; top: auto; margin-top: -148px; padding: 0 var(--edge); transform: none; text-align: center; }
+  .hero h1 { font-size: clamp(58px, 19vw, 84px); margin: 0; }
+  .tag { margin: 0 0 8px; }
+  .hero-words p:not(.tag, .soon) { font-size: 16.5px; line-height: 1.5; margin-bottom: 16px; }
+  .soon { font-size: 14px; }
+}
+@media (max-width: 430px) { .bar .brand span { display: none; } nav a { padding: 9px 8px; } }

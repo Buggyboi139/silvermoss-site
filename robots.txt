@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silvermoss.world/sitemap.xml
